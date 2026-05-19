@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaeseok Lee — SM 운영 및 개발자</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base:  '#111111',
+            card:  '#1c1c1e',
+            cardh: '#242426',
+            green: { DEFAULT: '#4ade80', dim: '#166534' },
+            tan:   '#b5956a',
+          },
+          keyframes: {
+            blink:  { '0%,100%': { opacity: '1' }, '50%': { opacity: '0' } },
+            fadeUp: { '0%': { opacity:'0', transform:'translateY(16px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+            spin360:{ '0%': { transform:'rotate(0deg)' }, '100%': { transform:'rotate(360deg)' } },
+          },
+          animation: {
+            blink:    'blink 1s step-end infinite',
+            'fade-up':'fadeUp 0.5s ease forwards',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background:#111111; }
+    .card { background:#1c1c1e; border-radius:1.25rem; }
+    .card-hover { transition:background .2s; }
+    .card-hover:hover { background:#242426; }
+    .fade-init { opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease; }
+    .fade-in   { opacity:1 !important; transform:translateY(0) !important; }
+    .cursor::after { content:'|'; animation:blink 1s step-end infinite; }
+    /* thin scrollbar */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:#111; }
+    ::-webkit-scrollbar-thumb { background:#333; border-radius:3px; }
+    /* ring progress */
+    .ring-progress { transform:rotate(-90deg); }
+  </style>
+</head>
+<body class="text-white font-sans antialiased min-h-screen">
+
+  <!-- ===== TOP HEADER ===== -->
+  <header class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5">
+    <div class="flex items-center gap-4">
+      <!-- Avatar -->
+      <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-red-500 flex items-center justify-center font-black text-lg select-none flex-shrink-0">JL</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-lg leading-tight">Jaeseok Lee</span>
+          <span class="text-xs bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full font-medium">재직 중</span>
+        </div>
+        <p class="text-sm text-white/40 mt-0.5">SM 운영 및 개발자</p>
+      </div>
+    </div>
+    <!-- Contact row -->
+    <div class="flex flex-wrap items-center gap-5 text-sm text-white/50">
+      <span class="flex items-center gap-1.5">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        jaeseok.lee@dongkuk.com
+      </span>
+      <a href="mailto:jaeseok.lee@dongkuk.com"
+         class="px-5 py-2 bg-white text-black font-semibold rounded-full text-sm hover:bg-gray-200 transition-colors">
+        Get in touch
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== BENTO GRID ===== -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-auto">
+
+      <!-- [A] Welcome card — tall left -->
+      <div class="card card-hover fade-init md:row-span-2 flex flex-col justify-between p-7 relative overflow-hidden">
+        <div>
+          <p class="text-white/40 text-xs font-mono tracking-widest uppercase mb-1">Welcome</p>
+          <h1 class="text-3xl font-extrabold leading-tight mb-1">안녕하세요,<br/>Jaeseok</h1>
+          <p class="text-white/40 text-sm">제강 회사 후판조업 MES SM 담당자</p>
+        </div>
+        <!-- Avatar large -->
+        <div class="mt-6 flex justify-center">
+          <div class="w-44 h-44 rounded-2xl bg-gradient-to-br from-blue-600 via-blue-500 to-red-500 flex items-center justify-center shadow-2xl">
+            <span class="text-6xl font-black select-none">JL</span>
+          </div>
+        </div>
+        <!-- Decorative blob -->
+        <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-blue-600/20 rounded-full blur-2xl pointer-events-none"></div>
+      </div>
+
+      <!-- [B] Skills overview card — wide top -->
+      <div class="card card-hover fade-init md:col-span-2 p-7">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <p class="text-white/40 text-xs font-mono tracking-widest uppercase">Tech Stack</p>
+            <h2 class="text-xl font-bold mt-0.5">기술 스택</h2>
+          </div>
+          <span class="text-green-400 text-xs font-mono bg-green-500/10 px-3 py-1 rounded-full">3 Skills</span>
+        </div>
+        <div class="space-y-4">
+          <!-- Java -->
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-semibold">Java</span>
+              <span class="text-green-400 font-mono">85%</span>
+            </div>
+            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-green-400 rounded-full skill-bar" data-w="85"></div>
+            </div>
+          </div>
+          <!-- C++ -->
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-semibold">C++</span>
+              <span class="text-blue-400 font-mono">75%</span>
+            </div>
+            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-blue-400 rounded-full skill-bar" data-w="75"></div>
+            </div>
+          </div>
+          <!-- CPLEX -->
+          <div>
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-semibold">ILOG CPLEX</span>
+              <span class="text-red-400 font-mono">70%</span>
+            </div>
+            <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+              <div class="h-full bg-red-400 rounded-full skill-bar" data-w="70"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- [C] Stat: Years -->
+      <div class="card card-hover fade-init p-7 flex flex-col justify-between">
+        <p class="text-white/40 text-xs font-mono tracking-widest uppercase">경력</p>
+        <div>
+          <p class="text-5xl font-extrabold leading-none mt-2" id="counter-years">0</p>
+          <p class="text-white/40 text-sm mt-1">Years Experience</p>
+          <p class="text-green-400 text-xs font-mono mt-2">▲ MES 전문가</p>
+        </div>
+      </div>
+
+      <!-- [D] Stat: Projects -->
+      <div class="card card-hover fade-init p-7 flex flex-col justify-between">
+        <p class="text-white/40 text-xs font-mono tracking-widest uppercase">프로젝트</p>
+        <div>
+          <p class="text-5xl font-extrabold leading-none mt-2 text-green-400" id="counter-proj">0</p>
+          <p class="text-white/40 text-sm mt-1">Done projects</p>
+          <p class="text-green-400 text-xs font-mono mt-2">100%</p>
+        </div>
+      </div>
+
+      <!-- [E] Typing / role card -->
+      <div class="card card-hover fade-init md:col-span-2 p-7 flex flex-col justify-between">
+        <p class="text-white/40 text-xs font-mono tracking-widest uppercase mb-3">Current Role</p>
+        <div>
+          <p id="typed" class="text-2xl font-bold cursor min-h-[2rem]"></p>
+          <p class="text-white/30 text-sm mt-3 leading-relaxed">
+            생산 공정의 복잡한 최적화 문제를 수리 모델로 풀어내고,<br/>
+            Java · C++ 기반 시스템 통합 및 성능 개선을 수행합니다.
+          </p>
+        </div>
+        <div class="flex gap-2 mt-5 flex-wrap">
+          <span class="px-3 py-1 rounded-full bg-white/10 text-white/70 text-xs">MES 운영</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 text-white/70 text-xs">시스템 개발</span>
+          <span class="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-xs">공정 최적화</span>
+        </div>
+      </div>
+
+      <!-- [F] Ring progress card -->
+      <div class="card card-hover fade-init p-7 flex flex-col items-center justify-center">
+        <p class="text-white/40 text-xs font-mono tracking-widest uppercase mb-4">최적화 기여</p>
+        <div class="relative w-28 h-28">
+          <svg class="w-28 h-28 ring-progress" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff10" stroke-width="10"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="#4ade80" stroke-width="10"
+                    stroke-dasharray="314" stroke-dashoffset="220" stroke-linecap="round"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-2xl font-extrabold text-green-400">30%</span>
+            <span class="text-xs text-white/30">공정 개선</span>
+          </div>
+        </div>
+        <p class="text-white/50 text-xs mt-3 text-center">생산 효율 향상 기여도</p>
+      </div>
+
+      <!-- ===== PROJECTS ===== -->
+
+      <!-- [G] Project 1 -->
+      <div class="card card-hover fade-init p-7 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          </div>
+          <h3 class="font-bold text-base mb-2">후판조업 MES 고도화</h3>
+          <p class="text-white/40 text-sm leading-relaxed">실시간 공정 데이터 처리 및 이상 감지 기능 강화. 현장 UX 개선으로 조업 효율 향상.</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 bg-blue-500/20 text-blue-400 rounded-lg text-xs">Java</span>
+          <span class="px-2.5 py-1 bg-white/10 text-white/60 rounded-lg text-xs">Oracle DB</span>
+          <span class="px-2.5 py-1 bg-white/10 text-white/60 rounded-lg text-xs">MES</span>
+        </div>
+      </div>
+
+      <!-- [H] Project 2 — wide -->
+      <div class="card card-hover fade-init md:col-span-2 p-7 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-48 h-48 bg-green-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div>
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+              <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <span class="text-green-400 text-xs bg-green-500/10 px-3 py-1 rounded-full font-mono">CPLEX</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">생산 스케줄 최적화</h3>
+          <p class="text-white/40 text-sm leading-relaxed">ILOG CPLEX를 활용한 후판 생산 스케줄링 최적화 엔진 개발. 제약 조건 기반의 수리 최적화 모델로 납기 준수율 및 설비 가동률 향상.</p>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 bg-green-500/20 text-green-400 rounded-lg text-xs">ILOG CPLEX</span>
+          <span class="px-2.5 py-1 bg-red-500/20 text-red-400 rounded-lg text-xs">C++</span>
+          <span class="px-2.5 py-1 bg-white/10 text-white/60 rounded-lg text-xs">수리 최적화</span>
+        </div>
+      </div>
+
+      <!-- [I] Project 3 -->
+      <div class="card card-hover fade-init p-7 flex flex-col justify-between">
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="font-bold text-base mb-2">설비 모니터링 시스템</h3>
+          <p class="text-white/40 text-sm leading-relaxed">후판 생산 설비 실시간 상태 모니터링 및 이상 알림 시스템 구축.</p>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 bg-red-500/20 text-red-400 rounded-lg text-xs">Java</span>
+          <span class="px-2.5 py-1 bg-white/10 text-white/60 rounded-lg text-xs">C++</span>
+          <span class="px-2.5 py-1 bg-white/10 text-white/60 rounded-lg text-xs">실시간</span>
+        </div>
+      </div>
+
+      <!-- [J] Activity list -->
+      <div class="card card-hover fade-init md:col-span-2 p-7">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-bold text-base">주요 업무</h2>
+          <span class="text-white/30 text-xs font-mono">•••</span>
+        </div>
+        <ul class="space-y-3">
+          <li class="flex items-center justify-between py-2 border-b border-white/5">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium">MES 시스템 운영</p>
+                <p class="text-xs text-white/30">일간 점검 · 장애 대응</p>
+              </div>
+            </div>
+            <span class="text-green-400 text-xs font-mono">상시</span>
+          </li>
+          <li class="flex items-center justify-between py-2 border-b border-white/5">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium">최적화 모델 고도화</p>
+                <p class="text-xs text-white/30">CPLEX 파라미터 튜닝</p>
+              </div>
+            </div>
+            <span class="text-green-400 text-xs font-mono">진행 중</span>
+          </li>
+          <li class="flex items-center justify-between py-2 border-b border-white/5">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-white/50" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium">Java 모듈 리팩토링</p>
+                <p class="text-xs text-white/30">레거시 코드 개선</p>
+              </div>
+            </div>
+            <span class="text-white/30 text-xs font-mono">예정</span>
+          </li>
+          <li class="flex items-center justify-between py-2">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium">설비 이상 감지 로직</p>
+                <p class="text-xs text-white/30">C++ 알고리즘 개선</p>
+              </div>
+            </div>
+            <span class="text-red-400 text-xs font-mono">검토 중</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- [K] Contact card -->
+      <div class="card fade-init md:col-span-2 p-7 flex flex-col justify-between relative overflow-hidden"
+           style="background:linear-gradient(135deg,#1a2a1a,#1c1c1e)">
+        <div class="absolute top-0 right-0 w-40 h-40 bg-green-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div>
+          <p class="text-white/40 text-xs font-mono tracking-widest uppercase mb-2">Contact</p>
+          <h2 class="text-2xl font-extrabold mb-2">함께 일해요</h2>
+          <p class="text-white/40 text-sm leading-relaxed">프로젝트 협업, 기술 문의,<br/>또는 단순한 인사도 환영합니다.</p>
+        </div>
+        <a href="mailto:jaeseok.lee@dongkuk.com"
+           class="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-green-400 text-black font-bold rounded-full hover:bg-green-300 transition-colors self-start text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          jaeseok.lee@dongkuk.com
+        </a>
+      </div>
+
+    </div><!-- /grid -->
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="max-w-7xl mx-auto px-6 py-6 border-t border-white/5 flex items-center justify-between text-white/20 text-sm">
+    <span>Jaeseok Lee</span>
+    <span>© 2026</span>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    /* Scroll fade-in */
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('fade-in'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-init').forEach(el => obs.observe(el));
+
+    /* Skill bars animate after fade-in */
+    const barObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.querySelectorAll('.skill-bar').forEach(bar => {
+            bar.style.width = '0%';
+            setTimeout(() => { bar.style.transition = 'width 1s ease'; bar.style.width = bar.dataset.w + '%'; }, 100);
+          });
+          barObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.card').forEach(c => barObs.observe(c));
+
+    /* Counter animation */
+    function animCount(el, end, dur) {
+      let start = 0, step = end / (dur / 16);
+      const t = setInterval(() => {
+        start = Math.min(start + step, end);
+        el.textContent = Math.round(start);
+        if (start >= end) clearInterval(t);
+      }, 16);
+    }
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animCount(document.getElementById('counter-years'), 5, 1000);
+          animCount(document.getElementById('counter-proj'), 12, 1200);
+          cObs.disconnect();
+        }
+      });
+    }, { threshold: 0.5 });
+    const statEl = document.getElementById('counter-years');
+    if (statEl) cObs.observe(statEl.closest('.card'));
+
+    /* Typing animation */
+    const phrases = ['MES System Manager', 'Java / C++ Developer', 'Production Optimizer', '후판조업 SM 담당자'];
+    let pi = 0, ci = 0, del = false;
+    const tel = document.getElementById('typed');
+    function type() {
+      const cur = phrases[pi];
+      tel.textContent = del ? cur.slice(0, --ci) : cur.slice(0, ++ci);
+      if (!del && ci === cur.length) { del = true; setTimeout(type, 1600); return; }
+      if (del && ci === 0)           { del = false; pi = (pi + 1) % phrases.length; }
+      setTimeout(type, del ? 55 : 95);
+    }
+    type();
+  </script>
+</body>
+</html>
